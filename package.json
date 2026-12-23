@@ -3,9 +3,9 @@
 	"version": "0.0.1",
 	"private": true,
 	"type": "module",
-	"packageManager": "pnpm@11.13.0",
+	"packageManager": "pnpm@11.29.1",
 	"engines": {
-		"node": "24.x"
+		"node": "26.x"
 	},
 	"scripts": {
 		"dev": "vite dev",
@@ -31,7 +31,7 @@
 		"@inlang/paraglide-js": "^2.22.0",
 		"@playwright/test": "^1.61.1",
 		"@sveltejs/adapter-auto": "^7.0.1",
-		"@sveltejs/adapter-vercel": "^6.3.4",
+		"@sveltejs/adapter-vercel": "^6.3.5",
 		"@sveltejs/kit": "^2.69.3",
 		"@sveltejs/vite-plugin-svelte": "^7.2.0",
 		"@tailwindcss/vite": "^4.3.2",
