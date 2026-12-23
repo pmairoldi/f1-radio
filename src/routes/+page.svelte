@@ -149,7 +149,7 @@
 <Header />
 
 <main class="font-f1 flex-auto p-4">
-	<div class=" mx-auto grid w-full max-w-2xl grid-cols-1 justify-items-center gap-4">
+	<div class="mx-auto grid w-full max-w-2xl grid-cols-1 justify-items-center gap-4">
 		<h2 class="flex w-full items-center">
 			{m['home.heading']()}
 		</h2>

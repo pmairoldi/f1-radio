@@ -8,15 +8,11 @@
 </script>
 
 {#if type === 'team'}
-	<span class="team-message">
-		"{text}"
-	</span>
+	<span class="team-message">"{text}"</span>
 {/if}
 
 {#if type === 'driver'}
-	<span class="driver-message">
-		"{text}"
-	</span>
+	<span class="driver-message">"{text}"</span>
 {/if}
 
 <style>

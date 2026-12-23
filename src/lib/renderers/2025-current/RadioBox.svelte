@@ -46,7 +46,7 @@
 		</div>
 
 		<div class="flex flex-row items-center justify-end">
-			<span class="text-4xl leading-none font-black text-white uppercase"> Radio </span>
+			<span class="text-4xl leading-none font-black text-white uppercase">Radio</span>
 		</div>
 
 		<div class="z-10 flex flex-row items-center justify-between">

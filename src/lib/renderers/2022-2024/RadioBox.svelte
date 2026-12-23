@@ -29,7 +29,7 @@
 		</div>
 		<div class="radio">
 			<img class="logo" src={team.logo} alt={team.name} />
-			<span> Radio </span>
+			<span>Radio</span>
 		</div>
 		<div class="audio-wave">
 			{#each wave as item}
