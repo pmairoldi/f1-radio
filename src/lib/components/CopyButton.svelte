@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { getImage } from '$lib/element-to-image';
-	import { m } from '$lib/paraglide/messages';
+	import { getImage } from '#lib/element-to-image.ts';
+	import { m } from '#lib/paraglide/messages.js';
 	import Button from './Button.svelte';
 	import { copyImage } from './copy-image';
 

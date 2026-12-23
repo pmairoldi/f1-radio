@@ -1,9 +1,9 @@
 <script lang="ts">
-	import Footer from '$lib/components/Footer.svelte';
-	import Header from '$lib/components/Header.svelte';
-	import SEO from '$lib/components/SEO.svelte';
-	import { formatDate } from '$lib/data-formatter';
-	import { m } from '$lib/paraglide/messages';
+	import Footer from '#lib/components/Footer.svelte';
+	import Header from '#lib/components/Header.svelte';
+	import SEO from '#lib/components/SEO.svelte';
+	import { formatDate } from '#lib/data-formatter.ts';
+	import { m } from '#lib/paraglide/messages.js';
 
 	let { data } = $props();
 </script>

@@ -1,5 +1,5 @@
-import { PUBLIC_POSTHOG_KEY } from '$env/static/public';
-import type { Handle } from '@sveltejs/kit';
+import type { Handle } from '@sveltejs/kit/hooks';
+import { PUBLIC_POSTHOG_KEY } from '$app/env/public';
 import { PostHog } from 'posthog-node';
 
 export function createPosthogClient() {

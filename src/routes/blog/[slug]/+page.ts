@@ -1,4 +1,4 @@
-import type { Post } from '$lib/blog';
+import type { Post } from '#lib/blog.ts';
 import { error } from '@sveltejs/kit';
 import type { Component } from 'svelte';
 import type { PageLoad } from './$types';

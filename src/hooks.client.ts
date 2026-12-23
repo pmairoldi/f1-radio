@@ -1,18 +1,15 @@
 import posthog from 'posthog-js';
-import type { HandleClientError } from '@sveltejs/kit';
+import type { HandleClientError } from '@sveltejs/kit/hooks';
 
-export const handleError: HandleClientError = async function (input) {
-	const { error, status, message, event } = input;
-
-	if (status !== 404) {
-		posthog.captureException(error, {
-			status: status,
-			message: message,
-			url: event.url.toString()
-		});
+export const handleError: HandleClientError = async function ({ kind, error, event }) {
+	// Errors thrown with `error(...)` are expected, and 404s are noise.
+	if (kind === 'app' || (kind === 'framework' && error.status === 404)) {
+		return;
 	}
 
-	return {
-		message: message
-	};
+	posthog.captureException(error, {
+		status: kind === 'framework' ? error.status : 500,
+		message: kind === 'framework' ? error.message : 'Internal Error',
+		url: event.url.toString()
+	});
 };

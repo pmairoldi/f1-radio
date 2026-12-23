@@ -1,36 +1,36 @@
-import type { Handle, HandleServerError } from '@sveltejs/kit';
-import { paraglideMiddleware } from '$lib/paraglide/server';
-import { sequence } from '@sveltejs/kit/hooks';
-import { posthogHandle, createPosthogClient } from '$lib/posthog/server';
+import { paraglideMiddleware } from '#lib/paraglide/server.js';
+import { sequence, type Handle, type HandleServerError } from '@sveltejs/kit/hooks';
+import { posthogHandle, createPosthogClient } from '#lib/posthog/server.ts';
 
-export const handleError: HandleServerError = async function (input) {
-	const { error, status, message, event } = input;
-
-	if (status !== 404) {
-		const posthog = createPosthogClient();
-
-		posthog.captureException(error, undefined, {
-			status: status,
-			message: message,
-			url: event.url.toString()
-		});
-
-		await posthog.shutdown();
+export const handleError: HandleServerError = async function ({ kind, error, event }) {
+	// Errors thrown with `error(...)` are expected, and 404s are noise.
+	if (kind === 'app' || (kind === 'framework' && error.status === 404)) {
+		return;
 	}
 
-	return {
-		message: message
-	};
+	const posthog = createPosthogClient();
+
+	posthog.captureException(error, {
+		properties: {
+			status: kind === 'unknown' ? 500 : error.status,
+			message: kind === 'unknown' ? 'Internal Error' : error.message,
+			url: event.url.toString()
+		}
+	});
+
+	await posthog.shutdown();
 };
 
 const paraglideHandle: Handle = ({ event, resolve }) => {
 	return paraglideMiddleware(event.request, ({ request: localizedRequest, locale }) => {
-		event.request = localizedRequest;
-		return resolve(event, {
-			transformPageChunk: ({ html }) => {
-				return html.replace('%lang%', locale);
+		return resolve(
+			{ ...event, request: localizedRequest },
+			{
+				transformPageChunk: ({ html }) => {
+					return html.replace('%lang%', locale);
+				}
 			}
-		});
+		);
 	});
 };
 

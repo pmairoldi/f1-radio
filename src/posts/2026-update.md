@@ -9,9 +9,9 @@ published: true
 ---
 
 <script>
-  import ArticleRadioBox from "$lib/components/ArticleRadioBox.svelte";
-  import { RadioBox, RadioBoxMessage} from "$lib/renderers/2025-current";
-  import { drivers } from "$lib/seasons/2026";
+  import ArticleRadioBox from "#lib/components/ArticleRadioBox.svelte";
+  import { RadioBox, RadioBoxMessage} from "#lib/renderers/2025-current/index.ts";
+  import { drivers } from "#lib/seasons/2026.ts";
 </script>
 
 Lights out and away we go for the 2026 season! [F1 Radio Meme](/) has got you covered for all your radio meme needs. New regulations! New teams! New Drivers! It is all here!

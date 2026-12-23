@@ -1,6 +1,10 @@
 @import 'tailwindcss';
 
 @theme {
+	/* Tailwind's default since 4.3.5 can pick an emoji font for digits and spaces on Linux. */
+	--font-sans:
+		ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
+		'Noto Color Emoji';
 	--font-f1: 'Formula1', system-ui, sans-serif;
 	--font-kh-interference-f1: 'KH Interference F1', system-ui, sans-serif;
 }

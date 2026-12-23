@@ -84,7 +84,7 @@ Expected output contains `PNG image data`. If `HTML document` — delete and ret
 
 In `src/lib/seasons/{YEAR}.ts`:
 
-1. Add import: `import {team_key}_logo from '$lib/assets/{SAVE_NAME}';`
+1. Add import: `import {team_key}_logo from '#lib/assets/{SAVE_NAME}';`
 2. Set `logo: {team_key}_logo` on the team object.
 
 Follow existing import style: `snake_case` variable matching the season key.

@@ -1,16 +1,16 @@
 import type { Driver, Team } from '../types';
 
-import alpine_logo from '$lib/assets/alpine-logo.png';
-import aston_martin_logo from '$lib/assets/aston-martin-logo.png';
-import audi_logo from '$lib/assets/audi-logo.png';
-import cadillac_logo from '$lib/assets/cadillac-logo.png';
-import ferrari_logo from '$lib/assets/ferrari-logo.png';
-import haas_logo from '$lib/assets/haas-logo.png';
-import mclaren_logo from '$lib/assets/mclaren-logo.png';
-import mercedes_logo from '$lib/assets/mercedes-logo.png';
-import racing_bulls_logo from '$lib/assets/racing-bulls-logo.png';
-import red_bull_racing_logo from '$lib/assets/red-bull-racing-logo.png';
-import williams_logo from '$lib/assets/williams-logo-2026.png';
+import alpine_logo from '#lib/assets/alpine-logo.png';
+import aston_martin_logo from '#lib/assets/aston-martin-logo.png';
+import audi_logo from '#lib/assets/audi-logo.png';
+import cadillac_logo from '#lib/assets/cadillac-logo.png';
+import ferrari_logo from '#lib/assets/ferrari-logo.png';
+import haas_logo from '#lib/assets/haas-logo.png';
+import mclaren_logo from '#lib/assets/mclaren-logo.png';
+import mercedes_logo from '#lib/assets/mercedes-logo.png';
+import racing_bulls_logo from '#lib/assets/racing-bulls-logo.png';
+import red_bull_racing_logo from '#lib/assets/red-bull-racing-logo.png';
+import williams_logo from '#lib/assets/williams-logo-2026.png';
 
 export const teams = {
 	red_bull_racing: {

@@ -1,5 +1,5 @@
-import { drivers } from '$lib/seasons/current';
-import { type Driver, type Message } from '$lib/types';
+import { drivers } from '#lib/seasons/current.ts';
+import { type Driver, type Message } from '#lib/types.ts';
 import type { PageLoad } from './$types';
 
 export const load: PageLoad = ({ url }) => {

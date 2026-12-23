@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { Driver } from '$lib/types';
+	import type { Driver } from '#lib/types.ts';
 	import type { Snippet } from 'svelte';
 
 	interface Props {

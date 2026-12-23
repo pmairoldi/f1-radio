@@ -1,3 +1,3 @@
-import { initPosthog } from '$lib/posthog/client';
+import { initPosthog } from '#lib/posthog/client.ts';
 
 initPosthog();

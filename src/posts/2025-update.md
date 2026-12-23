@@ -9,9 +9,9 @@ published: true
 ---
 
 <script>
-  import ArticleRadioBox from "$lib/components/ArticleRadioBox.svelte";
-  import { RadioBox, RadioBoxMessage} from "$lib/renderers/2025-current";
-  import { drivers } from "$lib/seasons/2025";
+  import ArticleRadioBox from "#lib/components/ArticleRadioBox.svelte";
+  import { RadioBox, RadioBoxMessage} from "#lib/renderers/2025-current/index.ts";
+  import { drivers } from "#lib/seasons/2025.ts";
 </script>
 
 The 2025 season is just around the corner and [F1 Radio Meme](/) has got you covered! We have just updated the site with all the new 2025 drivers.

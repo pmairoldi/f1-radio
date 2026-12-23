@@ -1,16 +1,16 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
-	import Button from '$lib/components/Button.svelte';
-	import CopyButton from '$lib/components/CopyButton.svelte';
-	import Footer from '$lib/components/Footer.svelte';
-	import Header from '$lib/components/Header.svelte';
-	import Select from '$lib/components/Select.svelte';
-	import SEO from '$lib/components/SEO.svelte';
-	import { m } from '$lib/paraglide/messages';
-	import { RadioBox, RadioBoxMessage } from '$lib/renderers/current';
-	import { drivers as _drivers } from '$lib/seasons/current';
-	import { type Message, type Name } from '$lib/types';
+	import Button from '#lib/components/Button.svelte';
+	import CopyButton from '#lib/components/CopyButton.svelte';
+	import Footer from '#lib/components/Footer.svelte';
+	import Header from '#lib/components/Header.svelte';
+	import Select from '#lib/components/Select.svelte';
+	import SEO from '#lib/components/SEO.svelte';
+	import { m } from '#lib/paraglide/messages.js';
+	import { RadioBox, RadioBoxMessage } from '#lib/renderers/current.ts';
+	import { drivers as _drivers } from '#lib/seasons/current.ts';
+	import { type Message, type Name } from '#lib/types.ts';
 	import { onMount } from 'svelte';
 	import type { Attachment } from 'svelte/attachments';
 	import type { FormEventHandler } from 'svelte/elements';
@@ -85,7 +85,7 @@
 	};
 
 	function setQuery(update: Partial<{ driver: string | null; messages: Message[] }>) {
-		const url = new URL(page.url);
+		const url = new URL(page.url.href);
 		const { searchParams } = url;
 		const { driver, messages } = update;
 
@@ -108,11 +108,11 @@
 			}
 		}
 
-		goto(url, { replaceState: true, keepFocus: true, invalidateAll: true, noScroll: true });
+		goto(url, { replace: true, reset: false, refreshAll: true });
 	}
 
 	function onCopy(duration: number, method: 'clipboard' | 'download') {
-		const url = new URL(page.url);
+		const url = new URL(page.url.href);
 		const { searchParams } = url;
 
 		posthog.capture('copy_button.success', {

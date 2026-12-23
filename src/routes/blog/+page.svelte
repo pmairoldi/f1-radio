@@ -1,10 +1,10 @@
 <script lang="ts">
-	import Footer from '$lib/components/Footer.svelte';
-	import Header from '$lib/components/Header.svelte';
-	import SEO from '$lib/components/SEO.svelte';
-	import { formatDate } from '$lib/data-formatter';
-	import { m } from '$lib/paraglide/messages';
-	import { localizeHref } from '$lib/paraglide/runtime';
+	import Footer from '#lib/components/Footer.svelte';
+	import Header from '#lib/components/Header.svelte';
+	import SEO from '#lib/components/SEO.svelte';
+	import { formatDate } from '#lib/data-formatter.ts';
+	import { m } from '#lib/paraglide/messages.js';
+	import { localizeHref } from '#lib/paraglide/runtime.js';
 	import type { PageData } from './$types';
 
 	interface Props {

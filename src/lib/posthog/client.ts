@@ -1,5 +1,5 @@
-import { PUBLIC_POSTHOG_KEY } from '$env/static/public';
-import { browser } from '$app/environment';
+import { PUBLIC_POSTHOG_KEY } from '$app/env/public';
+import { browser } from '$app/env';
 import posthog from 'posthog-js';
 
 export function initPosthog() {

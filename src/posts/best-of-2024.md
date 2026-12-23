@@ -9,9 +9,9 @@ published: true
 ---
 
 <script>
-  import ArticleRadioBox from "$lib/components/ArticleRadioBox.svelte";
-  import { RadioBox, RadioBoxMessage} from "$lib/renderers/2022-2024";
-  import { drivers } from "$lib/seasons/2024";
+  import ArticleRadioBox from "#lib/components/ArticleRadioBox.svelte";
+  import { RadioBox, RadioBoxMessage} from "#lib/renderers/2022-2024/index.ts";
+  import { drivers } from "#lib/seasons/2024.ts";
 
   const { charles_leclerc, yuki_tsunoda, max_verstappen, george_russell, lance_stroll, carlos_sainz } = drivers
 </script>
