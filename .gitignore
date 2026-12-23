@@ -11,3 +11,4 @@ vite.config.ts.timestamp-*
 /.vercel
 /test-results
 i18n.cache
+/.amp/portals/*

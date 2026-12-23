@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# Prepares a fresh Amp orb. Safe to run again on a warm one.
+set -euo pipefail
+
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
+
+step() {
+	echo "==> $*"
+	local start=$SECONDS
+	"$@"
+	echo "    took $((SECONDS - start))s"
+}
+
+# The build needs PUBLIC_POSTHOG_KEY to exist; the template leaves it empty.
+[ -f .env ] || cp -- .env.example .env
+
+# pnpm switches to the version pinned in package.json by itself.
+step pnpm install --frozen-lockfile
+step pnpm exec playwright install chromium
