@@ -141,11 +141,6 @@ export const drivers = {
 		name: { first: 'Fernando', last: 'Alonso', display: 'last' },
 		team: teams['aston_martin']
 	},
-	esteban_ocon: {
-		number: 31,
-		name: { first: 'Esteban', last: 'Ocon', display: 'last' },
-		team: teams['haas']
-	},
 	oliver_bearman: {
 		number: 87,
 		name: { first: 'Oliver', last: 'Bearman', display: 'last' },
@@ -185,5 +180,10 @@ export const drivers = {
 		number: 77,
 		name: { first: 'Valtteri', last: 'Bottas', display: 'last' },
 		team: teams['cadillac']
+	},
+	esteban_ocon: {
+		number: 31,
+		name: { first: 'Esteban', last: 'Ocon', display: 'last' },
+		team: teams['haas']
 	}
 } as const satisfies Record<string, Driver>;
