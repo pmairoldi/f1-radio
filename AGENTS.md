@@ -36,7 +36,7 @@ Paraglide.js, mdsvex, PostHog, Vitest, and Playwright.
 
 - `pnpm dev`: start the development server
 - `pnpm check`: run Svelte and TypeScript checks
-- `pnpm lint`: run Oxfmt and Oxlint checks
+- `pnpm lint`: run Oxfmt and ESLint checks
 - `pnpm test:unit --run`: run unit tests once
 - `pnpm test:integration`: run Playwright tests
 - `pnpm build`: create a production build
