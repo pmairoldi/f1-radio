@@ -151,6 +151,11 @@ export const drivers = {
 		name: { first: 'Oliver', last: 'Bearman', display: 'last' },
 		team: teams['haas']
 	},
+	rafael_camara: {
+		number: 51,
+		name: { first: 'Rafael', last: 'Camara', display: 'last' },
+		team: teams['haas']
+	},
 	nico_hulkenberg: {
 		number: 27,
 		name: { first: 'Nico', last: 'Hulkenberg', display: 'last' },
