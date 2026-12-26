@@ -50,8 +50,9 @@
 		</div>
 
 		<div class="z-10 flex flex-row items-center justify-between">
+			<!-- With ligatures off, Firefox has no `font` shorthand and SnapDOM exports the number in a fallback font. -->
 			<span
-				class="font-kh-interference-f1 bg-linear-to-tl from-(--light-team-color) to-(--team-color) to-60% bg-clip-text text-7xl font-black text-transparent"
+				class="font-kh-interference-f1 bg-linear-to-tl from-(--light-team-color) to-(--team-color) to-60% bg-clip-text text-7xl font-black text-transparent [font-variant-ligatures:normal]"
 			>
 				{driver.number}
 			</span>
