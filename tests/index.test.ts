@@ -13,8 +13,11 @@ test('keeps colons in messages and ignores unknown message types', async ({ page
 	await expect(input).toHaveValue('Lap 12:34:56');
 	await expect(page.getByText('"Lap 12:34:56"')).toBeVisible();
 
-	await input.fill('driver: Box: now');
-	await expect(page.getByText('"driver: Box: now"')).toBeVisible();
+	// An edit made before hydration is lost, so retry until the card shows it.
+	await expect(async () => {
+		await input.fill('driver: Box: now');
+		await expect(page.getByText('"driver: Box: now"')).toBeVisible({ timeout: 500 });
+	}).toPass();
 
 	await page.reload();
 	await expect(input).toHaveValue('driver: Box: now');
