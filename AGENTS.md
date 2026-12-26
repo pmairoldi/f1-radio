@@ -29,7 +29,6 @@ Paraglide.js, mdsvex, PostHog, Vitest, and Playwright.
 ## Style
 
 - Tabs, single quotes, no trailing commas, and 100-character lines
-- Use `tailwind-merge` for conditional Tailwind class composition
 - Follow nearby code and avoid unrelated refactors
 
 ## Commands
