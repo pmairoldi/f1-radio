@@ -3,3 +3,8 @@ allowBuilds:
   esbuild: false
   protobufjs: false
   sharp: false
+overrides:
+  # node-pre-gyp 2.0.3 asks for tar ^7, which has unpatched advisories. tar 8 breaks its `install`
+  # command, which nothing here runs: @vercel/nft only uses its path lookups, which never load tar.
+  # Remove this once node-pre-gyp supports tar 8, or if a dependency installs binaries through it.
+  '@mapbox/node-pre-gyp>tar': ^8.2.1
