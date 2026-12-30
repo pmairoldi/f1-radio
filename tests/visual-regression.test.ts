@@ -28,7 +28,8 @@ async function exportImage(page: Page, url: string): Promise<Buffer> {
 	});
 
 	await page.route('**/relay-ujOT/**', (route) => route.fulfill({ status: 204, body: '' }));
-	await page.goto(url);
+	// A click before hydration does nothing, so wait until the page's scripts have loaded.
+	await page.goto(url, { waitUntil: 'networkidle' });
 
 	await page.waitForFunction(
 		() =>

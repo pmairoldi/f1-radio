@@ -6,7 +6,12 @@ const config: PlaywrightTestConfig = {
 		port: 4173
 	},
 	testDir: 'tests',
-	testMatch: /(.+\.)?(test|spec)\.[jt]s/
+	testMatch: /(.+\.)?(test|spec)\.[jt]s/,
+	projects: [
+		{ name: 'chromium', use: { browserName: 'chromium' } },
+		{ name: 'firefox', use: { browserName: 'firefox' } },
+		{ name: 'webkit', use: { browserName: 'webkit' } }
+	]
 };
 
 export default config;

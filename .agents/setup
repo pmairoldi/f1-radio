@@ -16,4 +16,4 @@ step() {
 
 # pnpm switches to the version pinned in package.json by itself.
 step pnpm install --frozen-lockfile
-step pnpm exec playwright install chromium
+step pnpm exec playwright install --with-deps chromium firefox webkit

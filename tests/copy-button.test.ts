@@ -11,7 +11,8 @@ test('downloads the image when the clipboard API is unavailable', async ({ page 
 	});
 
 	await page.route('**/relay-ujOT/**', (route) => route.fulfill({ status: 204, body: '' }));
-	await page.goto('/?d=lando_norris&m=driver%3ATest');
+	// A click before hydration does nothing, so wait until the page's scripts have loaded.
+	await page.goto('/?d=lando_norris&m=driver%3ATest', { waitUntil: 'networkidle' });
 
 	const download = page.waitForEvent('download');
 	await page.getByRole('button', { name: 'Copy' }).click();
@@ -29,7 +30,8 @@ test('downloads the image when the clipboard write is denied', async ({ page }) 
 	});
 
 	await page.route('**/relay-ujOT/**', (route) => route.fulfill({ status: 204, body: '' }));
-	await page.goto('/?d=lando_norris&m=driver%3ATest');
+	// A click before hydration does nothing, so wait until the page's scripts have loaded.
+	await page.goto('/?d=lando_norris&m=driver%3ATest', { waitUntil: 'networkidle' });
 
 	const download = page.waitForEvent('download');
 	await page.getByRole('button', { name: 'Copy' }).click();
