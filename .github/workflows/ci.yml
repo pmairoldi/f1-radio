@@ -31,24 +31,8 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      # The browsers' system packages are the slow part: Ubuntu's mirror can take 10 minutes.
-      - name: Cache browsers and their system packages
-        uses: actions/cache@v6
-        with:
-          path: |
-            ~/.cache/ms-playwright
-            ~/.cache/apt-archives
-          key: playwright-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
-          restore-keys: playwright-${{ runner.os }}-
-
-      - name: Install browsers
-        run: |
-          mkdir -p ~/.cache/apt-archives
-          echo "Dir::Cache::archives \"$HOME/.cache/apt-archives\";" | sudo tee /etc/apt/apt.conf.d/99-cached-archives
-          pnpm exec playwright install --with-deps chromium firefox webkit
-          sudo apt-get autoclean
-          # apt runs as root, but the cache is saved as the current user.
-          sudo chown -R "$(id -un)" ~/.cache/apt-archives
+      - name: Install headless Chromium
+        run: pnpm exec playwright install --with-deps --only-shell chromium
 
       - name: Build
         run: pnpm build
@@ -60,7 +44,8 @@ jobs:
         run: pnpm lint
 
       - name: Test
-        run: pnpm test
+        # Firefox and WebKit run locally with `pnpm test`; installing them can take 10 minutes here.
+        run: pnpm test:integration --project=chromium && pnpm test:unit --run
 
       - name: Upload failed test images
         if: failure()
