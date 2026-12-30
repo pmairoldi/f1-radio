@@ -44,6 +44,22 @@ describe('copyImage', () => {
 		expect(download).toHaveBeenCalledWith(blob);
 	});
 
+	it('retries with the finished image when the first clipboard write is rejected', async () => {
+		const blob = new Blob();
+		const download = vi.fn();
+		const write = vi
+			.fn()
+			.mockRejectedValueOnce(new DOMException('Clipboard changed.', 'NotAllowedError'))
+			.mockResolvedValueOnce(undefined);
+		vi.stubGlobal('ClipboardItem', ClipboardItemMock);
+		vi.stubGlobal('navigator', { clipboard: { write } });
+
+		await expect(copyImage(Promise.resolve(blob), { download })).resolves.toBe('clipboard');
+		expect(write.mock.lastCall?.[0][0].items['image/png']).toBe(blob);
+		expect(download).not.toHaveBeenCalled();
+		expect(capture).not.toHaveBeenCalled();
+	});
+
 	it('downloads without capturing when the clipboard API is unavailable', async () => {
 		const blob = new Blob();
 		const download = vi.fn();
