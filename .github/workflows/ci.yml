@@ -31,8 +31,8 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Install Chromium
-        run: pnpm exec playwright install --with-deps chromium
+      - name: Install headless Chromium
+        run: pnpm exec playwright install --with-deps --only-shell chromium
 
       - name: Build
         run: pnpm build
@@ -44,7 +44,8 @@ jobs:
         run: pnpm lint
 
       - name: Test
-        run: pnpm test
+        # Firefox and WebKit run locally with `pnpm test`; installing them can take 10 minutes here.
+        run: pnpm test:integration --project=chromium && pnpm test:unit --run
 
       - name: Upload failed test images
         if: failure()

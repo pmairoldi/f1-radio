@@ -29,6 +29,23 @@ test('exported image includes a logo that loads slowly', async ({ page }) => {
 	expect(image).toMatchSnapshot('mclaren-driver-team.png', { maxDiffPixels: 25 });
 });
 
+test('exported image keeps its fonts when one loads slowly', async ({ page }) => {
+	// SnapDOM gives up on a font after 3 seconds.
+	await page.route('**/Formula1-Bold.woff2', async (route) => {
+		if (route.request().resourceType() === 'fetch') {
+			await new Promise((resolve) => setTimeout(resolve, 4000));
+		}
+		await route.continue();
+	});
+
+	const image = await exportImage(
+		page,
+		'/?d=lando_norris&m=driver%3ABox%20box%20box&m=team%3ACopy%20that'
+	);
+
+	expect(image).toMatchSnapshot('mclaren-driver-team.png', { maxDiffPixels: 25 });
+});
+
 test('exported image matches the driver selected after an earlier export', async ({ page }) => {
 	await exportImage(page, '/?d=charles_leclerc&m=driver%3ABox%20box%20box&m=team%3ACopy%20that');
 	await page.locator('select[name=driver]').selectOption('lando_norris');
@@ -52,6 +69,8 @@ async function exportImage(page: Page, url: string): Promise<Buffer> {
 
 	await page.route('**/relay-ujOT/**', (route) => route.fulfill({ status: 204, body: '' }));
 	await page.goto(url);
+	// A click before hydration does nothing. SvelteKit adds this element once the page has mounted.
+	await page.locator('#svelte-announcer').waitFor({ state: 'attached' });
 
 	await page.waitForFunction(
 		() =>
