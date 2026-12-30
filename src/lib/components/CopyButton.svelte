@@ -14,6 +14,48 @@
 
 	let running = $state<boolean>(false);
 
+	// The finished image for what is on screen, or undefined after an edit until typing pauses.
+	let ready: Promise<Blob> | undefined;
+
+	$effect(() => {
+		const output = element;
+		if (output == null) {
+			return;
+		}
+
+		let timer: ReturnType<typeof setTimeout> | undefined;
+
+		const render = () => {
+			const image = getImage(output);
+			ready = image;
+			image.catch(() => {
+				// Let the next click try again and report its own error.
+				if (ready === image) {
+					ready = undefined;
+				}
+			});
+		};
+
+		const observer = new MutationObserver(() => {
+			ready = undefined;
+			clearTimeout(timer);
+			timer = setTimeout(render, 300);
+		});
+		observer.observe(output, {
+			attributes: true,
+			characterData: true,
+			childList: true,
+			subtree: true
+		});
+		render();
+
+		return () => {
+			observer.disconnect();
+			clearTimeout(timer);
+			ready = undefined;
+		};
+	});
+
 	function download(blob: Blob) {
 		const url = URL.createObjectURL(blob);
 		const anchor = document.createElement('a');
@@ -32,7 +74,7 @@
 		const start = performance.now();
 		running = true;
 		try {
-			const method = await copyImage(getImage(output), { download });
+			const method = await copyImage(ready ?? getImage(output), { download });
 			onCopy(performance.now() - start, method);
 		} catch (error) {
 			onError(error, performance.now() - start);
