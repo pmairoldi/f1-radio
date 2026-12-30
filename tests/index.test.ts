@@ -5,6 +5,14 @@ test('can create a radio message', async ({ page }) => {
 	await expect(page.getByRole('heading', { level: 1, name: 'F1 Radio Meme' })).toBeVisible();
 });
 
+test('ignores unknown drivers, including names of built-in object properties', async ({ page }) => {
+	for (const driver of ['nobody', 'toString']) {
+		const response = await page.goto(`/?d=${driver}`);
+		expect(response?.status()).toBe(200);
+		await expect(page.getByLabel('Pick a driver:')).toHaveValue('');
+	}
+});
+
 test('keeps colons in messages and ignores unknown message types', async ({ page }) => {
 	await page.goto('/?d=lando_norris&m=hello&m=foo%3Abar&m=team%3ALap%2012%3A34%3A56');
 

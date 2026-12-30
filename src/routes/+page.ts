@@ -13,7 +13,7 @@ export const load: PageLoad = ({ url }) => {
 	const d = url.searchParams.get('d') as keyof typeof drivers | null;
 	const m = url.searchParams.getAll('m');
 
-	const driver = d != null ? (drivers[d] ?? null) : null;
+	const driver = d != null && Object.hasOwn(drivers, d) ? drivers[d] : null;
 	const messages = m.map(parseMessage).filter((message) => message != null);
 
 	return {
