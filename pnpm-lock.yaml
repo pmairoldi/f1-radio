@@ -182,7 +182,7 @@ settings:
   excludeLinksFromLockfile: false
 
 overrides:
-  '@mapbox/node-pre-gyp>tar': ^8.2.1
+  '@mapbox/node-pre-gyp>tar': ^8.2.2
 
 importers:
 
@@ -1938,8 +1938,8 @@ packages:
     resolution: {integrity: sha512-PLvwBVHOkT+I3o03s88ZTNf9xid1+7kS5qGKxIXUsC8iEfpmvRYCzptLiajDcpbS8tVmMUlAFQk9NdgF1UUQWA==}
     engines: {node: '>=6'}
 
-  tar@8.2.1:
-    resolution: {integrity: sha512-UEFA/1FvBZJDftJjqng+aNGmjCOno9kKg2dpKeXDFwn08CwPCfkPOsVj1ChABiMDs/BMPvRMo11KAsKAxh+C5A==}
+  tar@8.2.3:
+    resolution: {integrity: sha512-we+Kl9CewW7UKfWyucbG0RaTM19pAroyV7nb1+/nW39rv04rj3Re08IAdsSACxGDbQLWbwTDuToWT0nWVJHBeQ==}
     engines: {node: '>=22'}
 
   temml@0.14.1:
@@ -2368,7 +2368,7 @@ snapshots:
       node-fetch: 2.7.0
       nopt: 8.1.0
       semver: 7.8.6
-      tar: 8.2.1
+      tar: 8.2.3
     transitivePeerDependencies:
       - encoding
       - supports-color
@@ -3683,7 +3683,7 @@ snapshots:
 
   tapable@2.3.6: {}
 
-  tar@8.2.1: {}
+  tar@8.2.3: {}
 
   temml@0.14.1: {}
 
