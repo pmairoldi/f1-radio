@@ -7,9 +7,11 @@ export const SCALE = 3;
 const PAD = 12;
 const HEADER = 168;
 const LINE = 28.8;
-// Dots in the audio wave: six per wave column, on a square grid.
-const DOTS = 6;
-const DOT = WIDTH / 9 / DOTS;
+// Spacing of the audio wave's rows, which also sizes its dots.
+const DOT = WIDTH / 9 / 6;
+// Columns of dots per wave column. They sit closer than the rows, so the big bottom dots overlap.
+const DOTS = 8;
+const DOT_COLUMN = WIDTH / 9 / DOTS;
 const MESSAGE_FONT = '400 24px Formula1';
 
 // The faces the card draws with, as declared in static/fonts.css.
@@ -157,7 +159,7 @@ function wave(driver: Driver): { top: number[]; bottom: number[] }[] {
 		const sizes: number[] = [];
 		for (let row = 0; row <= rows; ++row) {
 			// A gentle curve, so short columns fade over all their rows instead of the last one.
-			sizes.push(0.95 - 0.65 * (row / rows) ** 1.5);
+			sizes.push(0.95 - 0.8 * (row / rows) ** 1.5);
 		}
 		return sizes;
 	};
@@ -200,7 +202,7 @@ export function drawRadioBox(
 		for (const [i, { top, bottom }] of wave(driver).entries()) {
 			const sizes = direction < 0 ? top : bottom;
 			for (let dot = 0; dot < DOTS; dot++) {
-				const x = i * column + DOT / 2 + dot * DOT;
+				const x = i * column + DOT_COLUMN / 2 + dot * DOT_COLUMN;
 				for (const [row, size] of sizes.entries()) {
 					const y = HEADER + direction * (DOT / 2 + row * DOT);
 					ctx.moveTo(x + (DOT / 2) * size, y);
