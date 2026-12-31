@@ -1,6 +1,5 @@
 import { SeededRandom } from '#lib/seeded-random.ts';
 import type { Driver, Message } from '#lib/types.ts';
-import { cubicIn } from 'svelte/easing';
 
 export const WIDTH = 320;
 export const SCALE = 3;
@@ -157,7 +156,8 @@ function wave(driver: Driver): { top: number[]; bottom: number[] }[] {
 	const dots = (rows: number) => {
 		const sizes: number[] = [];
 		for (let row = 0; row <= rows; ++row) {
-			sizes.push(1.1 - 0.75 * cubicIn(row / rows));
+			// A gentle curve, so short columns fade over all their rows instead of the last one.
+			sizes.push(0.95 - 0.65 * (row / rows) ** 1.5);
 		}
 		return sizes;
 	};
