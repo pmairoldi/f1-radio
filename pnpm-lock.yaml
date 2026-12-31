@@ -188,9 +188,6 @@ importers:
 
   .:
     dependencies:
-      '@zumer/snapdom':
-        specifier: ^3.11.1
-        version: 3.11.1
       posthog-js:
         specifier: ^1.467.13
         version: 1.467.13
@@ -1190,9 +1187,6 @@ packages:
 
   '@vitest/spy@5.1.2':
     resolution: {integrity: sha512-PQl0/3+p9GaY71+MHywN6oyHfLhVDD5kcbm7oNRldA2F0ExMU3S8RQdnpteJ9gFAdK5P6KCgE6LqCpUgy57KzA==}
-
-  '@zumer/snapdom@3.11.1':
-    resolution: {integrity: sha512-/IcJZ8kaY7cxIz9rUZJY8owekn5I9RE/Dmq7qKMUfG9sNovKIwkNPLb+mGIJE40LXwJnEPCibOExya6HJMAPWQ==}
 
   abbrev@3.0.1:
     resolution: {integrity: sha512-AO2ac6pjRB3SJmGJo+v5/aK6Omggp6fsLrs6wN9bd35ulu4cCwaAU9+7ZhXjeqHVkaHThLuzH0nZr0YpCDhygg==}
@@ -2980,8 +2974,6 @@ snapshots:
       vite: 8.4.6(@types/node@26.6.12)(jiti@2.7.0)
 
   '@vitest/spy@5.1.2': {}
-
-  '@zumer/snapdom@3.11.1': {}
 
   abbrev@3.0.1: {}
 

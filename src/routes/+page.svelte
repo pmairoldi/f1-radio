@@ -8,7 +8,7 @@
 	import Select from '#lib/components/Select.svelte';
 	import SEO from '#lib/components/SEO.svelte';
 	import { m } from '#lib/paraglide/messages.js';
-	import { RadioBox, RadioBoxMessage } from '#lib/renderers/current.ts';
+	import { RadioBox } from '#lib/renderers/current.ts';
 	import { drivers as _drivers } from '#lib/seasons/current.ts';
 	import { type Message, type Name } from '#lib/types.ts';
 	import { onMount } from 'svelte';
@@ -26,7 +26,7 @@
 	let { driver } = $derived(data);
 	let { messages } = $derived(data);
 
-	let output = $state<HTMLElement | undefined>();
+	let radioBox = $state<ReturnType<typeof RadioBox>>();
 
 	const drivers = Object.entries(_drivers).flatMap(([key, value]) => {
 		return { key: key, value: value };
@@ -225,14 +225,10 @@
 		{#if driver != null}
 			<hr class="w-full border-gray-300 dark:border-gray-700" />
 			<div class="border border-red-300 dark:border-gray-700">
-				<RadioBox driver={driver.value} bind:element={output}>
-					{#each messages as message}
-						<RadioBoxMessage type={message.type} text={message.text} />
-					{/each}
-				</RadioBox>
+				<RadioBox driver={driver.value} {messages} bind:this={radioBox} />
 			</div>
 
-			<CopyButton element={output} {onCopy} {onError} />
+			<CopyButton getImage={radioBox?.toBlob} {onCopy} {onError} />
 		{/if}
 	</div>
 </main>

@@ -30,11 +30,8 @@ test('exported image includes a logo that loads slowly', async ({ page }) => {
 });
 
 test('exported image keeps its fonts when one loads slowly', async ({ page }) => {
-	// SnapDOM gives up on a font after 3 seconds.
 	await page.route('**/Formula1-Bold.woff2', async (route) => {
-		if (route.request().resourceType() === 'fetch') {
-			await new Promise((resolve) => setTimeout(resolve, 4000));
-		}
+		await new Promise((resolve) => setTimeout(resolve, 2000));
 		await route.continue();
 	});
 
@@ -49,7 +46,7 @@ test('exported image keeps its fonts when one loads slowly', async ({ page }) =>
 test('exported image matches the driver selected after an earlier export', async ({ page }) => {
 	await exportImage(page, '/?d=charles_leclerc&m=driver%3ABox%20box%20box&m=team%3ACopy%20that');
 	await page.locator('select[name=driver]').selectOption('lando_norris');
-	await expect(page.getByRole('img', { name: 'McLaren' })).toBeVisible();
+	await expect(page.locator('figcaption')).toContainText('Norris Radio, 1, McLaren');
 
 	expect(await downloadImage(page)).toMatchSnapshot('mclaren-driver-team.png', {
 		maxDiffPixels: 25
@@ -58,7 +55,6 @@ test('exported image matches the driver selected after an earlier export', async
 
 async function exportImage(page: Page, url: string): Promise<Buffer> {
 	await page.addInitScript(() => {
-		Math.random = () => 0.5;
 		Object.defineProperty(navigator, 'clipboard', {
 			value: undefined
 		});
@@ -71,14 +67,7 @@ async function exportImage(page: Page, url: string): Promise<Buffer> {
 	await page.goto(url);
 	// A click before hydration does nothing. SvelteKit adds this element once the page has mounted.
 	await page.locator('#svelte-announcer').waitFor({ state: 'attached' });
-
-	await page.waitForFunction(
-		() =>
-			document.fonts.status === 'loaded' &&
-			document.fonts.check('700 16px "Formula1"') &&
-			document.fonts.check('900 16px "KH Interference F1"') &&
-			Array.from(document.images).every((img) => img.complete && img.naturalWidth > 0)
-	);
+	// Click without waiting for fonts or the logo: the export waits for them itself.
 
 	return downloadImage(page);
 }

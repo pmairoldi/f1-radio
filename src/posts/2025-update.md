@@ -10,7 +10,7 @@ published: true
 
 <script>
   import ArticleRadioBox from "#lib/components/ArticleRadioBox.svelte";
-  import { RadioBox, RadioBoxMessage} from "#lib/renderers/2025-current/index.ts";
+  import { RadioBox } from "#lib/renderers/2025-current/index.ts";
   import { drivers } from "#lib/seasons/2025.ts";
 </script>
 
@@ -21,10 +21,13 @@ The 2025 season is just around the corner and [F1 Radio Meme](/) has got you cov
 [Lewis Hamilton](/?d=lewis_hamilton) joins the infamous prancing horse in hope to end his career with an 8th world title.
 
 <ArticleRadioBox>
-  <RadioBox driver={drivers.lewis_hamilton}>
-    <RadioBoxMessage type="team" text="Benvenuto Lewis!" />
-    <RadioBoxMessage type="driver" text="Thanks everyone! Let's make this season count!" />
-  </RadioBox>
+  <RadioBox
+    driver={drivers.lewis_hamilton}
+    messages={[
+      { type: "team", text: "Benvenuto Lewis!" },
+      { type: "driver", text: "Thanks everyone! Let's make this season count!" }
+    ]}
+  />
 </ArticleRadioBox>
 
 ## Will Williams Be Stronger With Sainz
@@ -32,9 +35,12 @@ The 2025 season is just around the corner and [F1 Radio Meme](/) has got you cov
 Once the greatest team on the grid, Williams is looking to get back on top with the addition of [Carlos Sainz](/?d=carlos_sainz).
 
 <ArticleRadioBox>
-  <RadioBox driver={drivers.carlos_sainz}>
-    <RadioBoxMessage type="driver" text="Smoooooth Operraaattoor" />
-  </RadioBox>
+  <RadioBox
+    driver={drivers.carlos_sainz}
+    messages={[
+      { type: "driver", text: "Smoooooth Operraaattoor" }
+    ]}
+  />
 </ArticleRadioBox>
 
 ## Lawson Gets Surprise Promotion
@@ -42,9 +48,12 @@ Once the greatest team on the grid, Williams is looking to get back on top with 
 While a very promising rookie [Liam Lawson](/?d=liam_lawson) is taking on his hardest challenge yet...matching [Max Verstappen](/?d=max_verstappen).
 
 <ArticleRadioBox>
-  <RadioBox driver={drivers.liam_lawson}>
-    <RadioBoxMessage type="driver" text="Love the feel of this car! I'm gonna crush it!" />
-  </RadioBox>
+  <RadioBox
+    driver={drivers.liam_lawson}
+    messages={[
+      { type: "driver", text: "Love the feel of this car! I'm gonna crush it!" }
+    ]}
+  />
 </ArticleRadioBox>
 
 ## Antonelli Jumps Straight To The Big Leagues
@@ -52,10 +61,13 @@ While a very promising rookie [Liam Lawson](/?d=liam_lawson) is taking on his ha
 Skipping any lower tier teams, [Kimi Antonelli](/?d=kimi_antonelli) step right into the big team and hopes to wow everyone!
 
 <ArticleRadioBox>
-  <RadioBox driver={drivers.kimi_antonelli}>
-    <RadioBoxMessage type="team" text="You got this Kimi!" />
-    <RadioBoxMessage type="driver" text="Thanks Toto!" />
-  </RadioBox>
+  <RadioBox
+    driver={drivers.kimi_antonelli}
+    messages={[
+      { type: "team", text: "You got this Kimi!" },
+      { type: "driver", text: "Thanks Toto!" }
+    ]}
+  />
 </ArticleRadioBox>
 
 ## Hulk Turns Green
@@ -63,9 +75,12 @@ Skipping any lower tier teams, [Kimi Antonelli](/?d=kimi_antonelli) step right i
 German driver, German team. [Nico Hulkenberg](/?d=nico_hulkenberg) joins Kick Sauber ahead of the rebrand to Audi.
 
 <ArticleRadioBox>
-  <RadioBox driver={drivers.nico_hulkenberg}>
-    <RadioBoxMessage type="driver" text="Hulk ANGRY!!!" />
-  </RadioBox>
+  <RadioBox
+    driver={drivers.nico_hulkenberg}
+    messages={[
+      { type: "driver", text: "Hulk ANGRY!!!" }
+    ]}
+  />
 </ArticleRadioBox>
 
 ## Get Excited for 2025!

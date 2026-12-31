@@ -1,60 +1,17 @@
 <script lang="ts">
-	import { getImage } from '#lib/element-to-image.ts';
 	import { m } from '#lib/paraglide/messages.js';
 	import Button from './Button.svelte';
 	import { copyImage } from './copy-image';
 
 	interface Props {
-		element: HTMLElement | undefined;
+		getImage: (() => Promise<Blob>) | undefined;
 		onCopy: (duration: number, method: 'clipboard' | 'download') => void;
 		onError: (error: unknown, duration: number) => void;
 	}
 
-	let { element, onCopy, onError }: Props = $props();
+	let { getImage, onCopy, onError }: Props = $props();
 
 	let running = $state<boolean>(false);
-
-	// The finished image for what is on screen, or undefined after an edit until typing pauses.
-	let ready: Promise<Blob> | undefined;
-
-	$effect(() => {
-		const output = element;
-		if (output == null) {
-			return;
-		}
-
-		let timer: ReturnType<typeof setTimeout> | undefined;
-
-		const render = () => {
-			const image = getImage(output);
-			ready = image;
-			image.catch(() => {
-				// Let the next click try again and report its own error.
-				if (ready === image) {
-					ready = undefined;
-				}
-			});
-		};
-
-		const observer = new MutationObserver(() => {
-			ready = undefined;
-			clearTimeout(timer);
-			timer = setTimeout(render, 300);
-		});
-		observer.observe(output, {
-			attributes: true,
-			characterData: true,
-			childList: true,
-			subtree: true
-		});
-		render();
-
-		return () => {
-			observer.disconnect();
-			clearTimeout(timer);
-			ready = undefined;
-		};
-	});
 
 	function download(blob: Blob) {
 		const url = URL.createObjectURL(blob);
@@ -66,15 +23,14 @@
 	}
 
 	async function execute(): Promise<void> {
-		const output = element;
-		if (output == null) {
+		if (getImage == null) {
 			return;
 		}
 
 		const start = performance.now();
 		running = true;
 		try {
-			const method = await copyImage(ready ?? getImage(output), { download });
+			const method = await copyImage(getImage(), { download });
 			onCopy(performance.now() - start, method);
 		} catch (error) {
 			onError(error, performance.now() - start);

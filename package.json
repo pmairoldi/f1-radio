@@ -21,7 +21,6 @@
 		"i18n": "pnpm dlx lingo.dev@latest i18n"
 	},
 	"dependencies": {
-		"@zumer/snapdom": "^3.11.1",
 		"posthog-js": "^1.467.13",
 		"posthog-node": "^6.13.5"
 	},
