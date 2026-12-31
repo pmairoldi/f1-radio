@@ -2,7 +2,7 @@
 	import { getImage } from '#lib/element-to-image.ts';
 	import { m } from '#lib/paraglide/messages.js';
 	import Button from './Button.svelte';
-	import { copyImage } from './copy-image';
+	import { copyImage, writeImage } from './copy-image';
 
 	interface Props {
 		element: HTMLElement | undefined;
@@ -65,6 +65,50 @@
 		setTimeout(() => URL.revokeObjectURL(url), 1000);
 	}
 
+	interface Press {
+		written: Promise<void>;
+		resolve: (image: Promise<Blob>) => void;
+		cancel: () => void;
+	}
+
+	let press: Press | undefined;
+
+	// Safari 27 can take away the page's clipboard permission between mousedown and click
+	// (https://bugs.webkit.org/show_bug.cgi?id=324512), so start the write on mousedown and give it
+	// the image on click. Letting go outside the button cancels it and leaves the clipboard alone.
+	function startWrite(event: MouseEvent) {
+		if (
+			running ||
+			event.button !== 0 ||
+			!navigator.vendor.startsWith('Apple') ||
+			navigator.clipboard?.write == null ||
+			typeof ClipboardItem === 'undefined'
+		) {
+			return;
+		}
+
+		press?.cancel();
+
+		let resolve!: Press['resolve'];
+		let cancel!: Press['cancel'];
+		const image = new Promise<Blob>((res, rej) => {
+			resolve = res;
+			cancel = () => rej(new DOMException('The press was cancelled.', 'AbortError'));
+		});
+		const current: Press = { written: writeImage(image), resolve, cancel };
+		press = current;
+		image.catch(() => {});
+		current.written.catch(() => {
+			// Refused before the click, so let the click start its own write.
+			if (press === current) {
+				press = undefined;
+			}
+		});
+
+		// The click, if there is one, comes right after mouseup.
+		window.addEventListener('mouseup', () => setTimeout(cancel), { once: true });
+	}
+
 	async function execute(): Promise<void> {
 		const output = element;
 		if (output == null) {
@@ -74,7 +118,11 @@
 		const start = performance.now();
 		running = true;
 		try {
-			const method = await copyImage(ready ?? getImage(output), { download });
+			const image = ready ?? getImage(output);
+			const written = press?.written;
+			press?.resolve(image);
+			press = undefined;
+			const method = await copyImage(image, { download, written });
 			onCopy(performance.now() - start, method);
 		} catch (error) {
 			onError(error, performance.now() - start);
@@ -84,7 +132,7 @@
 	}
 </script>
 
-<Button type="button" onclick={execute} disabled={running}>
+<Button type="button" onmousedown={startWrite} onclick={execute} disabled={running}>
 	{#if running}
 		<svg
 			class="h-4 w-4 animate-spin text-white"
