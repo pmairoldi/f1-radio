@@ -13,24 +13,22 @@ function captureClipboardRejected(error: unknown) {
 	posthog.capture('copy_button.clipboard_rejected', errorDetails);
 }
 
-export function writeImage(image: Blob | Promise<Blob>): Promise<void> {
+function writeImage(image: Blob | Promise<Blob>): Promise<void> {
 	return navigator.clipboard.write([new ClipboardItem({ 'image/png': image })]);
 }
 
 interface CopyImageOptions {
 	download: (blob: Blob) => void;
-	/** A clipboard write already started with this image. */
-	written?: Promise<void> | undefined;
 }
 
 export async function copyImage(
 	image: Promise<Blob>,
-	{ download, written }: CopyImageOptions
+	{ download }: CopyImageOptions
 ): Promise<'clipboard' | 'download'> {
 	if (navigator.clipboard?.write != null && typeof ClipboardItem !== 'undefined') {
 		try {
 			try {
-				await (written ?? writeImage(image));
+				await writeImage(image);
 			} catch {
 				// Safari refuses the write if the clipboard changes while the image is still rendering.
 				await writeImage(await image);
