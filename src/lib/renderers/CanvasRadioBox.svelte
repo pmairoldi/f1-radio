@@ -19,20 +19,48 @@
 	// canvas itself, so this must not update.
 	const initialHeight = untrack(() => Math.ceil(design.radioBoxHeight(messages)));
 
+	// A page can hold many cards, so each draws only once it comes near the screen: within 1250px,
+	// the distance Chrome loads `loading="lazy"` images at on fast connections.
+	let near = $state(typeof IntersectionObserver === 'undefined');
+
 	$effect(() => {
+		if (near) {
+			return;
+		}
+		const observer = new IntersectionObserver(
+			(entries) => {
+				if (entries.some((entry) => entry.isIntersecting)) {
+					near = true;
+				}
+			},
+			{ rootMargin: '1250px 0px' }
+		);
+		observer.observe(canvas);
+		return () => observer.disconnect();
+	});
+
+	$effect(() => {
+		if (!near) {
+			return;
+		}
 		const current = {
 			design,
 			driver,
 			messages: messages.map(({ type, text }) => ({ type, text }))
 		};
+		let timer: ReturnType<typeof setTimeout> | undefined;
 		let stale = false;
 		loadRadioBoxAssets(current.driver, current.design.FONTS).then((logo) => {
-			if (!stale) {
-				current.design.drawRadioBox(canvas, current.driver, current.messages, logo);
-			}
+			// Its own task, so cards that come into range together do not add up to one long task.
+			timer = setTimeout(() => {
+				if (!stale) {
+					current.design.drawRadioBox(canvas, current.driver, current.messages, logo);
+				}
+			});
 		});
 		return () => {
 			stale = true;
+			clearTimeout(timer);
 		};
 	});
 
