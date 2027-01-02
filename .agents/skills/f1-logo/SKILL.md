@@ -1,12 +1,12 @@
 ---
 name: f1-logo
 description: Download F1 team logo images from the Formula 1 Cloudinary media CDN and save them into the f1-radio project. Use this skill when the user asks to fetch, download, update, or refresh a team logo from formula1.com, or when adding a new team to a season file that needs its logo asset.
-allowed-tools: Bash(curl:*)
+allowed-tools: Bash(curl:*), Bash(file:*), Bash(./scripts/resize-logos.sh:*)
 ---
 
 # F1 Logo Downloader
 
-Downloads team logos from `media.formula1.com` and saves them to `src/lib/assets/`.
+Downloads team logos from `media.formula1.com` and saves the originals to `scripts/logos/`, which `scripts/resize-logos.sh` converts into the WebP files the app imports from `src/lib/assets/logos/`.
 
 ## URL Pattern
 
@@ -69,22 +69,28 @@ curl -sI "URL" | head -1
 ### Step 3: Download
 
 ```bash
-curl -L -o "src/lib/assets/{SAVE_NAME}" "{URL}"
+curl -L -o "scripts/logos/{SAVE_NAME}" "{URL}"
 ```
 
 Verify it's actually a PNG (not an error HTML page):
 
 ```bash
-file src/lib/assets/{SAVE_NAME}
+file scripts/logos/{SAVE_NAME}
 ```
 
 Expected output contains `PNG image data`. If `HTML document` — delete and retry with different slug.
+
+Then generate the resized WebP the app uses (`scripts/download-logo.sh` does this itself):
+
+```bash
+./scripts/resize-logos.sh {SAVE_NAME}
+```
 
 ### Step 4: Update season file (if requested)
 
 In `src/lib/seasons/{YEAR}.ts`:
 
-1. Add import: `import {team_key}_logo from '#lib/assets/{SAVE_NAME}';`
+1. Add import of the generated WebP: `import {team_key}_logo from '#lib/assets/logos/{SAVE_NAME without .png}.webp';`
 2. Set `logo: {team_key}_logo` on the team object.
 
 Follow existing import style: `snake_case` variable matching the season key.

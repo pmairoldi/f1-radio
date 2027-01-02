@@ -1,9 +1,12 @@
 import type { Driver, Message } from '#lib/types.ts';
+import { getContext, setContext } from 'svelte';
 
 /** What each renderer draws its card with. */
 export interface RadioBoxDesign {
 	/** The faces the card draws with, as declared in static/fonts.css. */
 	FONTS: string[];
+	/** The files of those faces, which the page preloads so drawing need not wait for them. */
+	FONT_FILES: string[];
 	/** The card's background, shown until the first drawing. */
 	BACKGROUND: string;
 	/** The card's height in CSS pixels, without a canvas. */
@@ -15,6 +18,23 @@ export interface RadioBoxDesign {
 		messages: Message[],
 		logo: HTMLImageElement | undefined
 	): void;
+}
+
+const PRELOADS = Symbol('preloads');
+
+/** Starts a page's list of preloaded files, so a page with many cards preloads each file once. */
+export function trackPreloads(): void {
+	setContext(PRELOADS, new Set<string>());
+}
+
+/** Whether this card should preload the file: true the first time a page asks for it. */
+export function claimPreload(file: string): boolean {
+	const preloads = getContext<Set<string> | undefined>(PRELOADS);
+	if (preloads?.has(file)) {
+		return false;
+	}
+	preloads?.add(file);
+	return true;
 }
 
 export const WIDTH = 320;
@@ -147,15 +167,9 @@ export function wrapMessages(messages: Message[], width: number, measure: Measur
 	return { laid, lineCount: laid.reduce((count, message) => count + message.lines.length, 0) };
 }
 
-/**
- * Formula1 without its contextual alternates (EP, ER and other letter pairs), which the HTML card
- * turned off with `font-variant-ligatures: none`. Canvas has no such setting, so the card draws
- * with its own faces of the same files.
- */
-const CARD_FAMILY = 'Formula1 Card';
-export const CARD_FONT = `"${CARD_FAMILY}"`;
+/** The app's Formula1 face, as declared in static/fonts.css. */
+export const CARD_FONT = '"Formula1"';
 
-let cardFonts: Promise<unknown> | undefined;
 const logos = new Map<string, Promise<HTMLImageElement | undefined>>();
 
 /** Loads these fonts and the team logo the card draws with. */
@@ -163,21 +177,7 @@ export function loadRadioBoxAssets(
 	driver: Driver,
 	faces: string[]
 ): Promise<HTMLImageElement | undefined> {
-	cardFonts ??= Promise.all(
-		[
-			['400', 'Regular'],
-			['700', 'Bold'],
-			['900', 'Black']
-		].map(([weight, name]) => {
-			const face = new FontFace(CARD_FAMILY, `url(/fonts/formula1/Formula1-${name}.woff2)`, {
-				weight,
-				featureSettings: '"calt" 0'
-			});
-			document.fonts.add(face);
-			return face;
-		})
-	);
-	const fonts = cardFonts.then(() => Promise.all(faces.map((face) => document.fonts.load(face))));
+	const fonts = Promise.all(faces.map((face) => document.fonts.load(face)));
 	const url = driver.team.logo;
 	let logo = logos.get(url);
 	if (logo == null) {

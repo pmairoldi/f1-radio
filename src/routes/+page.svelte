@@ -8,6 +8,7 @@
 	import Select from '#lib/components/Select.svelte';
 	import SEO from '#lib/components/SEO.svelte';
 	import { m } from '#lib/paraglide/messages.js';
+	import { getPosthog } from '#lib/posthog/client.ts';
 	import { RadioBox } from '#lib/renderers/current.ts';
 	import { drivers as _drivers } from '#lib/seasons/current.ts';
 	import { type Message, type Name } from '#lib/types.ts';
@@ -15,7 +16,6 @@
 	import type { Attachment } from 'svelte/attachments';
 	import type { FormEventHandler } from 'svelte/elements';
 	import type { PageData } from './$types';
-	import posthog from 'posthog-js';
 
 	interface Props {
 		data: PageData;
@@ -115,18 +115,26 @@
 		const url = new URL(page.url.href);
 		const { searchParams } = url;
 
-		posthog.capture('copy_button.success', {
-			driver: searchParams.get('d'),
-			messages: searchParams.getAll('m'),
-			duration: duration,
-			method: method
-		});
+		getPosthog()
+			.then((posthog) =>
+				posthog.capture('copy_button.success', {
+					driver: searchParams.get('d'),
+					messages: searchParams.getAll('m'),
+					duration: duration,
+					method: method
+				})
+			)
+			.catch(() => {});
 	}
 
 	function onError(error: unknown, duration: number) {
-		posthog.captureException(error, {
-			duration: duration
-		});
+		getPosthog()
+			.then((posthog) =>
+				posthog.captureException(error, {
+					duration: duration
+				})
+			)
+			.catch(() => {});
 	}
 </script>
 
@@ -228,7 +236,7 @@
 				<RadioBox driver={driver.value} {messages} bind:this={radioBox} />
 			</div>
 
-			<CopyButton getImage={radioBox?.toBlob} {onCopy} {onError} />
+			<CopyButton getImage={radioBox?.isReady() ? radioBox.toBlob : undefined} {onCopy} {onError} />
 		{/if}
 	</div>
 </main>

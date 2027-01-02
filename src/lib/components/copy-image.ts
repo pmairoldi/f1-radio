@@ -1,4 +1,4 @@
-import posthog from 'posthog-js';
+import { getPosthog } from '#lib/posthog/client.ts';
 
 function captureClipboardRejected(error: unknown) {
 	const errorDetails =
@@ -10,39 +10,32 @@ function captureClipboardRejected(error: unknown) {
 				}
 			: { error_message: String(error) };
 
-	posthog.capture('copy_button.clipboard_rejected', errorDetails);
-}
-
-function writeImage(image: Blob | Promise<Blob>): Promise<void> {
-	return navigator.clipboard.write([new ClipboardItem({ 'image/png': image })]);
+	getPosthog()
+		.then((posthog) => posthog.capture('copy_button.clipboard_rejected', errorDetails))
+		.catch(() => {
+			// Analytics must not break copying.
+		});
 }
 
 interface CopyImageOptions {
 	download: (blob: Blob) => void;
 }
 
+/** Writes the image to the clipboard, or downloads it where the clipboard refuses. */
 export async function copyImage(
-	image: Promise<Blob>,
+	image: Blob,
 	{ download }: CopyImageOptions
 ): Promise<'clipboard' | 'download'> {
 	if (navigator.clipboard?.write != null && typeof ClipboardItem !== 'undefined') {
 		try {
-			try {
-				await writeImage(image);
-			} catch {
-				// Safari refuses the write if the clipboard changes while the image is still rendering.
-				await writeImage(await image);
-			}
+			// Called before any await, so Safari still counts the write as part of the click.
+			await navigator.clipboard.write([new ClipboardItem({ 'image/png': image })]);
 			return 'clipboard';
 		} catch (error) {
-			try {
-				captureClipboardRejected(error);
-			} catch {
-				// Analytics must not block the download fallback.
-			}
+			captureClipboardRejected(error);
 		}
 	}
 
-	download(await image);
+	download(image);
 	return 'download';
 }

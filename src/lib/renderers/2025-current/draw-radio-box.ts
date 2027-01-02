@@ -32,6 +32,13 @@ export const FONTS = [
 	'700 72px "KH Interference F1"'
 ];
 
+export const FONT_FILES = [
+	'/fonts/formula1/Formula1-Regular.woff2',
+	'/fonts/formula1/Formula1-Bold.woff2',
+	'/fonts/formula1/Formula1-Black.woff2',
+	'/fonts/kh-interference-f1/KHInterferenceF1-Bold.woff2'
+];
+
 function layout(messages: Message[], measure: Measure) {
 	const { laid, lineCount } = wrapMessages(messages, WIDTH - PAD * 2, measure);
 	const gaps = Math.max(0, laid.length - 1) * 16;

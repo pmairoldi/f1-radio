@@ -1,15 +1,15 @@
 import type { Driver, Team } from '../types';
 
-import alpine_logo from '#lib/assets/alpine-logo.png';
-import aston_martin_logo from '#lib/assets/aston-martin-logo.png';
-import ferrari_logo from '#lib/assets/ferrari-logo.png';
-import haas_logo from '#lib/assets/haas-logo.png';
-import kick_logo from '#lib/assets/kick-logo.png';
-import mclaren_logo from '#lib/assets/mclaren-logo.png';
-import mercedes_logo from '#lib/assets/mercedes-logo.png';
-import racing_bulls_logo from '#lib/assets/racing-bulls-logo.png';
-import red_bull_racing_logo from '#lib/assets/red-bull-racing-logo.png';
-import williams_logo from '#lib/assets/williams-logo.png';
+import alpine_logo from '#lib/assets/logos/alpine-logo.webp';
+import aston_martin_logo from '#lib/assets/logos/aston-martin-logo.webp';
+import ferrari_logo from '#lib/assets/logos/ferrari-logo.webp';
+import haas_logo from '#lib/assets/logos/haas-logo.webp';
+import kick_logo from '#lib/assets/logos/kick-logo.webp';
+import mclaren_logo from '#lib/assets/logos/mclaren-logo.webp';
+import mercedes_logo from '#lib/assets/logos/mercedes-logo.webp';
+import racing_bulls_logo from '#lib/assets/logos/racing-bulls-logo.webp';
+import red_bull_racing_logo from '#lib/assets/logos/red-bull-racing-logo.webp';
+import williams_logo from '#lib/assets/logos/williams-logo.webp';
 
 export const teams = {
 	red_bull_racing: {

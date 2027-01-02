@@ -12,8 +12,13 @@
 
 	let box: CanvasRadioBox;
 
-	/** The card as a PNG, drawn for the current messages once its fonts and logo have loaded. */
-	export function toBlob(): Promise<Blob> {
+	/** Whether the canvas shows the current driver's team, so `toBlob` can export it. */
+	export function isReady(): boolean {
+		return box?.isReady() ?? false;
+	}
+
+	/** The card as a PNG, drawn for the current messages, or nothing before it is ready. */
+	export function toBlob(): Blob | undefined {
 		return box.toBlob();
 	}
 </script>

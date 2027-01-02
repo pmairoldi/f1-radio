@@ -23,7 +23,7 @@ YEAR="${2:-2026}"
 SAVE_NAME="${3:-}"
 TRANSFORMS="${4:-c_fit,h_512/q_100}"
 
-ASSETS_DIR="$(dirname "$0")/../src/lib/assets"
+ORIGINALS_DIR="$(dirname "$0")/logos"
 
 if [[ -z "$SLUG" ]]; then
   echo "Usage: $0 [--white] <url-slug> [year] [output-filename] [transforms]"
@@ -43,7 +43,7 @@ if [[ -z "$SAVE_NAME" ]]; then
   fi
 fi
 
-OUT="$ASSETS_DIR/$SAVE_NAME"
+OUT="$ORIGINALS_DIR/$SAVE_NAME"
 
 LOGO_SUFFIX="logo"
 if [[ "$WHITE" == true ]]; then
@@ -74,3 +74,5 @@ if [[ "$FILE_TYPE" != *"PNG image data"* ]]; then
 fi
 
 echo "Saved: $OUT"
+
+"$(dirname "$0")/resize-logos.sh" "$SAVE_NAME"

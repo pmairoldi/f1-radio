@@ -1,10 +1,11 @@
-/* Formula 1 */
+/* Formula 1, without its contextual alternates (EP, ER and other letter pairs) */
 
 @font-face {
 	font-family: 'Formula1';
 	src: url('./fonts/formula1/Formula1-Regular.woff2');
 	font-weight: 400;
 	font-style: normal;
+	font-feature-settings: 'calt' 0;
 }
 
 @font-face {
@@ -12,6 +13,7 @@
 	src: url('./fonts/formula1/Formula1-Bold.woff2');
 	font-weight: 700;
 	font-style: normal;
+	font-feature-settings: 'calt' 0;
 }
 
 @font-face {
@@ -19,6 +21,7 @@
 	src: url('./fonts/formula1/Formula1-Black.woff2');
 	font-weight: 900;
 	font-style: normal;
+	font-feature-settings: 'calt' 0;
 }
 
 /* KH Interference F1 */

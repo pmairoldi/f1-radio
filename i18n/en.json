@@ -24,7 +24,8 @@
 	},
 	"copy_button": {
 		"copy": "Copy",
-		"copying": "Copying"
+		"copied": "Copied",
+		"downloaded": "Downloaded"
 	},
 	"blog": {
 		"title": "Blog",

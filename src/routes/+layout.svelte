@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { trackPreloads } from '#lib/renderers/canvas.ts';
 	import type { Snippet } from 'svelte';
 	import '../app.css';
 
@@ -7,6 +8,8 @@
 	}
 
 	let { children }: Props = $props();
+
+	trackPreloads();
 </script>
 
 <svelte:head>
