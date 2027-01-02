@@ -53,6 +53,28 @@ test('exported image matches the driver selected after an earlier export', async
 	});
 });
 
+test('2022–2024 blog card is stable once scrolled into view', async ({ page }) => {
+	await page.route('**/relay-ujOT/**', (route) => route.fulfill({ status: 204, body: '' }));
+	await page.goto('/blog/best-of-2024');
+	const card = page.locator('figure', { hasText: 'Tsunoda: "Why?!"' });
+	// Cards far down the post draw only once they come near the screen.
+	await card.scrollIntoViewIfNeeded();
+	const canvas = card.locator('canvas');
+	// Drawn once the header's light highlight covers the plain background in the top corner.
+	await expect
+		.poll(() =>
+			canvas.evaluate(
+				(c: HTMLCanvasElement) => c.getContext('2d')?.getImageData(0, 0, 1, 1).data[0]
+			)
+		)
+		.toBeGreaterThan(0x16);
+	const png = await canvas.evaluate((c: HTMLCanvasElement) => c.toDataURL('image/png'));
+
+	expect(Buffer.from(png.split(',')[1], 'base64')).toMatchSnapshot('2022-tsunoda-team-driver.png', {
+		maxDiffPixels: 25
+	});
+});
+
 async function exportImage(page: Page, url: string): Promise<Buffer> {
 	await page.addInitScript(() => {
 		Object.defineProperty(navigator, 'clipboard', {
