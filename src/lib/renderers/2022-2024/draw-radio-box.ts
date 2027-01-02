@@ -110,16 +110,17 @@ export function drawRadioBox(
 	skewedText(ctx, 'RADIO', 76);
 
 	// 50 bars 4px apart, centred, each glowing like `filter: drop-shadow(0 -2px 8px) blur(1px)`.
-	// The bars are one colour, so the blurred bar and its glow are both shadows of it, cast from
-	// off the canvas, which Safari draws where it does not support `ctx.filter`. Shadows are in
-	// device pixels, and a shadow's blur is twice its standard deviation.
+	// The bars are one colour, so the blurred bars and their glow are both shadows of them, cast
+	// from off the canvas, which Safari draws where it does not support `ctx.filter`. Blurring is
+	// slow, so the bars are drawn sharp on a layer of their own and the layer is blurred, twice
+	// rather than twice per bar.
 	const bottom = 126;
 	const radius = Math.hypot(2, 28);
-	const away = WIDTH * 2;
-	ctx.save();
-	ctx.translate(-away, 0);
-	ctx.shadowColor = color;
-	ctx.shadowOffsetX = away * SCALE;
+	const bars = document.createElement('canvas');
+	bars.width = WIDTH * SCALE;
+	bars.height = 28 * SCALE;
+	const layer = bars.getContext('2d') as CanvasRenderingContext2D;
+	layer.setTransform(SCALE, 0, 0, SCALE, 0, -(bottom - 28) * SCALE);
 	for (const [i, value] of wave(driver).entries()) {
 		if (value <= 0) {
 			continue;
@@ -128,23 +129,30 @@ export function drawRadioBox(
 		const solid = value / 400;
 		const end = value / 100;
 		const x = (WIDTH - 50 * 8 + 4) / 2 + i * 8;
-		const gradient = ctx.createRadialGradient(x + 2, bottom, 0, x + 2, bottom, radius);
+		const gradient = layer.createRadialGradient(x + 2, bottom, 0, x + 2, bottom, radius);
 		gradient.addColorStop(0, color);
 		gradient.addColorStop(Math.min(1, solid), color);
 		gradient.addColorStop(
 			Math.min(1, end),
 			withAlpha(color, end > 1 ? (end - 1) / (end - solid) : 0)
 		);
-		ctx.fillStyle = gradient;
-		// The glow, 4px of blur on top of the bar's 1px, then the bar.
-		for (const [offsetY, sigma] of [
-			[-2, Math.hypot(4, 1)],
-			[0, 1]
-		]) {
-			ctx.shadowOffsetY = offsetY * SCALE;
-			ctx.shadowBlur = 2 * sigma * SCALE;
-			ctx.fillRect(x, bottom - 28, 4, 28);
-		}
+		layer.fillStyle = gradient;
+		layer.fillRect(x, bottom - 28, 4, 28);
+	}
+	// The glow, 4px of blur on top of the bars' 1px, then the bars. Shadows are in device pixels,
+	// and a shadow's blur is twice its standard deviation.
+	const away = WIDTH * 2;
+	ctx.save();
+	ctx.translate(-away, 0);
+	ctx.shadowColor = color;
+	ctx.shadowOffsetX = away * SCALE;
+	for (const [offsetY, sigma] of [
+		[-2, Math.hypot(4, 1)],
+		[0, 1]
+	]) {
+		ctx.shadowOffsetY = offsetY * SCALE;
+		ctx.shadowBlur = 2 * sigma * SCALE;
+		ctx.drawImage(bars, 0, bottom - 28, WIDTH, 28);
 	}
 	ctx.restore();
 
